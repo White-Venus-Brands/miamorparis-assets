@@ -32,6 +32,7 @@ WFACTS = [  # (headline, detail, gifting line). Verified by web search; sources 
     ("Shaadi catering: 75,000 crore rupees.", "CAIT's estimate for India's 2026 wedding season, 21 November to 15 December: catering alone about 75,000 crore rupees.", "Menu sorted. Gift sorted?"),
     ("Venues & banquets: 60,000 crore rupees.", "CAIT's estimate for India's 2026 wedding season, 21 November to 15 December: marriage venues, banquet halls and hotels about 60,000 crore rupees.", "Venue booked. Gift sorted?"),
     ("Shaadi gifts: 37,500 crore rupees.", "CAIT's estimate for India's 2026 wedding season, 21 November to 15 December: gifts and wedding accessories about 37,500 crore rupees.", "Shagun ready. Gift sorted?"),
+    ("Flowers & decor: 37,500 crore rupees.", "CAIT's estimate for India's 2026 wedding season, 21 November to 15 December: floral decoration and wedding decor about 37,500 crore rupees.", "Mandap decorated. Gift sorted?"),
 ]
 WGIFTS = [  # (box key, who it's for, set name, scent words FROM THE SHOPIFY LISTING TITLE)
     ("smuggler", "For the baraati who dances first, leaves last", "Smuggler gift set", "sweet, vanilla, coffee"),
@@ -52,6 +53,7 @@ WGIFTS = [  # (box key, who it's for, set name, scent words FROM THE SHOPIFY LIS
     ("smuggler", "For the uncle who rates every shaadi by its dessert counter", "Smuggler gift set", "sweet, vanilla, coffee"),
     ("moksha", "For the cousin who knows the caterer by name", "Moksha gift set", "citrus, woody, musky"),
     ("mraqua", "For the friend who's in every single shaadi photo", "Mr Aqua gift set", "woody, citrus, spicy"),
+    ("misspoem", "For the sister who's been practising her sangeet dance since Diwali", "Miss Poem gift set", "floral, sweet, elegant"),
 ]
 SETNAME = {"flora5": "Flora 5 gift set", "smuggler": "Smuggler gift set", "bouquet": "Bouquet gift set", "misspoem": "Miss Poem gift set",
            "liita": "Love Is In The Air gift set", "marhaba": "Marhaba Oudh gift set", "holdmi": "Hold Mi gift set",
