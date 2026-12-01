@@ -34,6 +34,7 @@ WFACTS = [  # (headline, detail, gifting line). Verified by web search; sources 
     ("Shaadi gifts: 37,500 crore rupees.", "CAIT's estimate for India's 2026 wedding season, 21 November to 15 December: gifts and wedding accessories about 37,500 crore rupees.", "Shagun ready. Gift sorted?"),
     ("Flowers & decor: 37,500 crore rupees.", "CAIT's estimate for India's 2026 wedding season, 21 November to 15 December: floral decoration and wedding decor about 37,500 crore rupees.", "Mandap decorated. Gift sorted?"),
     ("Shaadi beauty & grooming: 22,500 crore rupees.", "CAIT's estimate for India's 2026 wedding season, 21 November to 15 December: beauty services about 22,500 crore rupees, photography and videography the same.", "Look sorted. Scent sorted?"),
+    ("Shaadi music & DJ: 30,000 crore rupees.", "CAIT's estimate for India's 2026 wedding season, 21 November to 15 December: music and entertainment about 30,000 crore rupees.", "Playlist sorted. Gift sorted?"),
 ]
 WGIFTS = [  # (box key, who it's for, set name, scent words FROM THE SHOPIFY LISTING TITLE)
     ("smuggler", "For the baraati who dances first, leaves last", "Smuggler gift set", "sweet, vanilla, coffee"),
@@ -56,6 +57,7 @@ WGIFTS = [  # (box key, who it's for, set name, scent words FROM THE SHOPIFY LIS
     ("mraqua", "For the friend who's in every single shaadi photo", "Mr Aqua gift set", "woody, citrus, spicy"),
     ("misspoem", "For the sister who's been practising her sangeet dance since Diwali", "Miss Poem gift set", "floral, sweet, elegant"),
     ("holdmi", "For the bhai who takes every vendor call at the shaadi", "Hold Mi gift set", "citrus, fresh spicy, woody"),
+    ("smuggler", "For the yaar with five shaadis left this December", "Smuggler gift set", "sweet, vanilla, coffee"),
 ]
 SETNAME = {"flora5": "Flora 5 gift set", "smuggler": "Smuggler gift set", "bouquet": "Bouquet gift set", "misspoem": "Miss Poem gift set",
            "liita": "Love Is In The Air gift set", "marhaba": "Marhaba Oudh gift set", "holdmi": "Hold Mi gift set",
