@@ -36,6 +36,7 @@ WFACTS = [  # (headline, detail, gifting line). Verified by web search; sources 
     ("Shaadi beauty & grooming: 22,500 crore rupees.", "CAIT's estimate for India's 2026 wedding season, 21 November to 15 December: beauty services about 22,500 crore rupees, photography and videography the same.", "Look sorted. Scent sorted?"),
     ("Shaadi music & DJ: 30,000 crore rupees.", "CAIT's estimate for India's 2026 wedding season, 21 November to 15 December: music and entertainment about 30,000 crore rupees.", "Playlist sorted. Gift sorted?"),
     ("Shaadi mithai & dry fruits: 30,000 crore rupees.", "CAIT's estimate for India's 2026 wedding season, 21 November to 15 December: dry fruits and sweets about 30,000 crore rupees.", "Mithai sorted. Gift sorted?"),
+    ("Shaadi travel & transport: 30,000 crore rupees.", "CAIT's estimate for India's 2026 wedding season, 21 November to 15 December: travel and transportation about 30,000 crore rupees.", "Baraat bus booked. Gift sorted?"),
 ]
 WGIFTS = [  # (box key, who it's for, set name, scent words FROM THE SHOPIFY LISTING TITLE)
     ("smuggler", "For the baraati who dances first, leaves last", "Smuggler gift set", "sweet, vanilla, coffee"),
@@ -60,6 +61,7 @@ WGIFTS = [  # (box key, who it's for, set name, scent words FROM THE SHOPIFY LIS
     ("holdmi", "For the bhai who takes every vendor call at the shaadi", "Hold Mi gift set", "citrus, fresh spicy, woody"),
     ("smuggler", "For the yaar with five shaadis left this December", "Smuggler gift set", "sweet, vanilla, coffee"),
     ("moksha", "For the bhai who carried the groom on his shoulders all baraat", "Moksha gift set", "citrus, woody, musky"),
+    ("mraqua", "For the cousin who drives the whole family to every shaadi", "Mr Aqua gift set", "woody, citrus, spicy"),
 ]
 SETNAME = {"flora5": "Flora 5 gift set", "smuggler": "Smuggler gift set", "bouquet": "Bouquet gift set", "misspoem": "Miss Poem gift set",
            "liita": "Love Is In The Air gift set", "marhaba": "Marhaba Oudh gift set", "holdmi": "Hold Mi gift set",
