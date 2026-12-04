@@ -1,0 +1,98 @@
+"""ONE Story a day (Tannay, 4 Dec 2026): a new fun, true fact every day + occasion + weather-led product.
+  - a different fact every day (FACTS below; never repeat one; every fact checked by web search, source on the Story)
+  - occasion pill: Christmas countdown, Merry Christmas, New Year countdown/gifting, year-end corporate gifting, ...
+  - weather: in winter (Dec-Feb) moisturisers lead (at least 2 of every 3 Stories); perfumes on scent/smell facts
+  - real product: studio cutout (tubes: assets/cutouts/tubes, perfumes: assets/cutouts) standing in front of a heavily
+    blurred real festive photo (his Christmas renders) so the scene looks real; gift-box photo on corporate days
+No prices ('REPLY GIFT FOR PRICES'). Never link perfume to puja. Product words only from the Shopify listing.
+Usage: python3 ops/stories/daily.py OUT.jpg FACT_KEY PRODUCT OCCASION [DAYS]
+  PRODUCT: tube:<name> (bouquet flora5 holdmi loveair marhaba missaqua misspoem moksha mraqua ombre derossa smuggler)
+           perf:<name> (derossa moksha liita flora5_perf mraqua_perf missaqua_perf)   box:<giftbox key>
+  OCCASION: christmas | xmasday | newyear | newyearday | corporate | winter
+"""
+import os, sys
+import numpy as np
+from PIL import Image, ImageDraw, ImageFilter
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from diwali import inter, lora, pop, wrap_center, pill, boxphoto, rounded, LOGO, W, H, GOLD, IVORY
+
+R = os.path.dirname(os.path.abspath(__file__)) + "/../../"
+# key: (headline, detail, tie-in line, source label, best product type)  -- verified 4 Dec 2026, URLs in daily_sources.md
+FACTS = {
+    "winter_water": ("Your skin loses more water in winter.", "Cold air outside, heaters inside: dermatologists say water loss through the skin goes up by about 25% in winter.",
+                     "So winter skin needs a little extra.", "UC Davis Health dermatology", "tube"),
+    "three_minutes": ("Dermatologists have a 3-minute rule.", "Put your moisturiser on within about three minutes of your shower, before the dry air pulls the water off your skin.",
+                      "Set a timer. Or just keep the tube by the towel.", "Cleveland Clinic", "tube"),
+    "glycerin": ("Glycerin is a water magnet.", "It's a humectant: it pulls water into the top layer of your skin and holds it there. Your skin even makes some of its own.",
+                 "Ours pairs it with shea butter.", "Dermatologists via Stylist / CNN Underscored", "tube"),
+    "shea_200": ("A shea tree can give nuts for up to 200 years.", "Shea butter comes from those nuts. The tree grows wild across Africa's savannah belt, from Senegal to Sudan.",
+                 "Some gifts are worth the wait.", "Wikipedia / FAO", "tube"),
+    "jingle_space": ("'Jingle Bells' was the first song played in space.", "16 December 1965: two Gemini 6 astronauts sneaked a harmonica and bells on board and played it for Mission Control.",
+                     "Christmas really is out of this world.", "Guinness World Records", "perf"),
+    "jingle_name": ("'Jingle Bells' had a different name first.", "James Lord Pierpont wrote it in 1857 as 'One Horse Open Sleigh'.",
+                    "Same song. Better name. Like a good glow-up.", "Guinness World Records", "tube"),
+    "smell_memory": ("Smell takes a shortcut to memory.", "Signals from your nose go straight to the brain's emotion and memory centres, the amygdala and hippocampus.",
+                     "Gift a scent, and you become a memory.", "Harvard Gazette", "perf"),
+    "flavour_smell": ("Most of what you call taste is smell.", "Pinch your nose and eat ice cream: you only get 'sweet'. The flavour comes from your nose.",
+                      "Your nose is doing all the work this season.", "Harvard Gazette", "perf"),
+    "kiribati": ("The New Year arrives first in Kiribati.", "Kiritimati, also called Christmas Island, sits at UTC+14, so it rings in 1 January before anywhere else on Earth.",
+                 "Start your year a little early.", "National Geographic", "tube"),
+    "first_sms": ("The first text message ever said 'Merry Christmas'.", "It was sent in December 1992.",
+                  "Some messages are better as gifts.", "Smithsonian", "tube"),
+}
+
+def label(occ, days):
+    return {"christmas": f"CHRISTMAS IN {days} DAYS" if days and days > 1 else "CHRISTMAS TOMORROW",
+            "xmasday": "MERRY CHRISTMAS", "newyear": f"NEW YEAR IN {days} DAYS" if days and days > 1 else "NEW YEAR'S EVE",
+            "newyearday": "HAPPY NEW YEAR", "corporate": "YEAR-END CORPORATE GIFTING", "winter": "WINTER IS HERE"}[occ]
+
+def scene(occ, product):
+    """real festive photo, blurred into a backdrop; New Year gets black and gold"""
+    name = product.split(":")[1].replace("_perf", "").replace("liita", "loveair")
+    src = R + f"posts/2026-11-28-moisturiser-xmas/xmas12/{name}.png"
+    if not os.path.exists(src): src = R + f"posts/2026-11-27-jingle-shorts/xmas12/{name.replace('loveair', 'liita')}.png"
+    ph = Image.open(src).convert("RGB"); s = max(W / ph.width, H / ph.height); ph = ph.resize((int(ph.width * s) + 1, int(ph.height * s) + 1), Image.LANCZOS)
+    ph = ph.crop(((ph.width - W) // 2, (ph.height - H) // 2, (ph.width - W) // 2 + W, (ph.height - H) // 2 + H)).filter(ImageFilter.GaussianBlur(28))
+    if occ in ("newyear", "newyearday", "corporate"):
+        ph = Image.blend(ph.convert("L").convert("RGB"), Image.new("RGB", (W, H), (10, 9, 8)), .55)
+    im = Image.blend(ph, Image.new("RGB", (W, H), (8, 6, 6)), .25).convert("RGBA")
+    yy = np.linspace(0, 1, H)[:, None]; a = (np.clip(1 - yy / .62, 0, 1) * 170).astype(np.uint8) * np.ones((1, W), np.uint8)
+    top = Image.new("RGBA", (W, H), (6, 4, 4, 255)); top.putalpha(Image.fromarray(a)); im.alpha_composite(top)
+    if occ in ("newyear", "newyearday"):
+        rng = np.random.default_rng(7); d = ImageDraw.Draw(im)
+        for _ in range(90):
+            x, y, r = rng.uniform(0, W), rng.uniform(0, H), rng.uniform(3, 9)
+            if 150 < y < 880 and 60 < x < W - 60: continue                 # keep the text clear
+            d.ellipse((x - r, y - r, x + r, y + r), fill=GOLD + (int(rng.uniform(60, 200)),))
+    return im
+
+def product_layer(im, product, y_floor):
+    kind, name = product.split(":")
+    if kind == "box":
+        card = rounded(boxphoto(name), 600); im.alpha_composite(card, ((W - card.width) // 2, int(y_floor - card.height))); return
+    p = R + ("assets/cutouts/tubes/" if kind == "tube" else "assets/cutouts/") + name + ".png"
+    b = Image.open(p).convert("RGBA"); h = 700 if kind == "tube" else 560; b = b.resize((int(b.width * h / b.height), h), Image.LANCZOS)
+    sh = Image.new("RGBA", (W, H)); ImageDraw.Draw(sh).ellipse((W / 2 - b.width * .75, y_floor - 22, W / 2 + b.width * .75, y_floor + 22), fill=(0, 0, 0, 170))
+    im.alpha_composite(sh.filter(ImageFilter.GaussianBlur(16))); im.alpha_composite(b, ((W - b.width) // 2, int(y_floor - b.height)))
+
+def story(out, fact_key, product, occ, days=None, pick=None):
+    head, detail, tie, src, _ = FACTS[fact_key]
+    im = scene(occ, product); d = ImageDraw.Draw(im)
+    pill(im, 200, label(occ, days), inter(50, "Black"), h=92, padx=46)
+    d.text((W / 2, 322), "DID YOU KNOW?", font=pop(34, "Bold"), fill=(255, 214, 160), anchor="ma")
+    y = wrap_center(d, 390, head, inter(76, "Black"), IVORY, maxw=940, lh=1.1)
+    y = wrap_center(d, y + 26, detail, lora(44), (240, 220, 190), maxw=920, lh=1.28)
+    y = wrap_center(d, y + 22, tie, inter(40, "ExtraBold"), GOLD, maxw=940, lh=1.15)
+    product_layer(im, product, 1620); d = ImageDraw.Draw(im)
+    if pick:
+        f = lora(42)
+        while d.textlength(pick, font=f) > 980 and f.size > 30: f = lora(f.size - 2)
+        d.text((W / 2, 1650), pick, font=f, fill=IVORY, anchor="ma", stroke_width=2, stroke_fill=(8, 6, 6))
+    pill(im, 1722, "REPLY 'GIFT' FOR PRICES", inter(38, "Black"), h=80)
+    d = ImageDraw.Draw(im); d.text((W / 2, 1828), "Source: " + src, font=pop(24, "Medium"), fill=(200, 190, 175), anchor="ma")
+    lg = LOGO.resize((110, int(110 * LOGO.height / LOGO.width)), Image.LANCZOS); im.alpha_composite(lg, ((W - lg.width) // 2, 70))
+    im.convert("RGB").save(out, quality=92); return out
+
+if __name__ == "__main__":
+    a = sys.argv[1:]; days = int(a[4]) if len(a) > 4 and a[4] != "-" else None; pick = a[5] if len(a) > 5 else None
+    print(story(a[0], a[1], a[2], a[3], days, pick))
