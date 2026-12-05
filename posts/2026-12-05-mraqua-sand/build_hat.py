@@ -16,13 +16,37 @@ if not os.path.isdir(fd) or not os.listdir(fd):
     os.makedirs(fd, exist_ok=True)
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", SRC, "-vf", f"fps={FPS},scale={W}:{H}:flags=lanczos", "-q:v", "2", fd + "%04d.jpg"], check=True)
 FR = sorted(os.listdir(fd)); NV = len(FR); TV = NV / FPS
-HOLD0 = TV; LAND = TV + .55; TOTAL = round((LAND + 3.6) * FPS) / FPS
+HOLD0 = TV; LAND = TV + .55; END0 = LAND + 2.4; TOTAL = round((END0 + 3.6) * FPS) / FPS
 HAT = Image.open(R + "assets/cutouts/santa_hat_real.png").convert("RGBA")
 CAP = (540, 352, 362)          # cap top centre x, y and cap width on the final frame (1080x1920)
 S = 1.7; HW, HH = int(HAT.width * S), int(HAT.height * S); HATS = HAT.resize((HW, HH), Image.LANCZOS)
 ANCH = (300 * S, 78 * S)       # point on the hat (band bottom, centre) that sits on the cap
 
+LOGO = Image.open(R + "assets/cutouts/logo_gold.png").convert("RGBA")
+def endcard(t):
+    """black page: logo, name, Christmas deals, both stores (song keeps playing)"""
+    u = t - END0; im = Image.new("RGBA", (W, H), (0, 0, 0, 255)); im.alpha_composite(J.snow(t))
+    lg = LOGO.resize((300, int(300 * LOGO.height / LOGO.width)), Image.LANCZOS); y0 = 560
+    a = J.ss(u / .35); lg2 = lg.copy(); lg2.putalpha(lg.getchannel("A").point(lambda v: int(v * a)))
+    im.alpha_composite(lg2, ((W - lg.width) // 2, int(y0 - 30 * (1 - a))))
+    y = y0 + lg.height + 70
+    def pop(dl, yy, txt, f, c, st=None):
+        if u >= dl: J.popt(im, yy, txt, u - dl, f, c) if st is None else J.popt(im, yy, txt, u - dl, f, c, st)
+    pop(.3, y, "CHRISTMAS DEALS", J.MS(88), J.GOLD); pop(.45, y + 105, "ARE ON", J.MS(88), J.GOLD)
+    d = ImageDraw.Draw(im); ln = J.ss((u - .7) / .3)
+    if ln > 0: d.line((W / 2 - 220 * ln, y + 250, W / 2 + 220 * ln, y + 250), fill=J.GOLD + (255,), width=3)
+    pop(.8, y + 300, "Visit us", J.BOD(70), J.IVORY, 0)
+    pop(1.0, y + 400, "O-17, Lajpat Nagar-II, New Delhi", J.MS(46), J.IVORY)
+    pop(1.15, y + 470, "R Cube Monad Mall, Noida", J.MS(46), J.IVORY)
+    pop(1.4, y + 590, "miamorparis.in", J.BOD(66), J.GOLD2, 0)
+    return im
+
 def frame(t):
+    if t >= END0:
+        im = endcard(t)
+        if t - END0 < .12: J.flash(im, t - END0, a=120, d=.12)
+        if t > TOTAL - .4: im.alpha_composite(Image.new("RGBA", (W, H), (0, 0, 0, int(255 * J.ss((t - TOTAL + .4) / .4)))))
+        return im.convert("RGB")
     i = min(int(t * FPS), NV - 1); im = Image.open(fd + FR[i]).convert("RGBA")
     if t < 1.8: J.popt(im, 260, "wait for it...", t - .15, J.BOD(76), J.GOLD2, 0)
     if t >= LAND - .4:
@@ -68,7 +92,7 @@ def build_audio(path):
 
 if __name__ == "__main__":
     if TEST:
-        for t in [.5, LAND - .2, LAND, LAND + .2, LAND + 1.5]: frame(t).save(WORK + f"t_{t:.2f}.jpg", quality=85)
+        for t in [LAND + 1.5, END0 + .2, END0 + 2.5]: frame(t).save(WORK + f"t_{t:.2f}.jpg", quality=85)
         print("TV", TV, "LAND", LAND, "TOTAL", TOTAL); sys.exit()
     of = WORK + "out/"; os.makedirs(of, exist_ok=True)
     for i in range(int(round(TOTAL * FPS))): frame(i / FPS).save(of + f"{i:04d}.jpg", quality=93)
