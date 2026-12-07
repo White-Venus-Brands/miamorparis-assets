@@ -62,7 +62,7 @@ All gifting and party settings: no church, prayer or ritual settings for perfume
   - Every 8 ml mini **₹199** (was ₹399); about 1,000 in stock each.
   - Zeenat e Oudh Candle, one wick **₹999** (was ₹1,999); 55 in stock.
   - Oudh Al Sandali Candle, three wick **₹1,749** (was ₹3,499); 62 in stock.
-- **Caption hook:** Your year-end gifting list, sorted in four slides. The team gets one each, nobody fights over the last one. ✨
+- **Caption hook:** Your year-end gifting list, sorted in five slides. The team gets one each, nobody fights over the last one. ✨
 - **Images to send back:**
   - Miss Poem 8 ml https://cdn.shopify.com/s/files/1/0771/5877/6886/files/1_144c919a-7487-44d8-a550-a59db9e6ce6b.jpg?v=1792913951
   - Flora 5 8 ml https://cdn.shopify.com/s/files/1/0771/5877/6886/files/1_71ac239a-c5ae-4e1f-908b-5f84dfd880c4.jpg?v=1792913754
