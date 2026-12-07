@@ -1,0 +1,81 @@
+{%- comment -%}
+  Mi Amor Paris Christmas layer (added 7 Dec 2026). Shows only while "Christmas mode" is on AND today's date
+  (shop time, Asia/Kolkata) is on or before the "Show until" date. From the next day the site looks exactly as before.
+  part: 'top' (styles + ribbon, before the header), 'garland' (under the header), 'snow' (homepage only, end of body).
+{%- endcomment -%}
+{%- liquid
+  assign mi_today = 'now' | date: '%Y%m%d' | plus: 0
+  assign mi_until = settings.mi_xmas_until | default: '2026-12-31' | remove: '-' | plus: 0
+  assign mi_xmas_on = false
+  if settings.mi_xmas_enable and mi_today <= mi_until
+    assign mi_xmas_on = true
+  endif
+-%}
+{%- if mi_xmas_on -%}
+  {%- case part -%}
+    {%- when 'top' -%}
+      <style>
+        .mi-xmas-ribbon{display:block;background:#0b0907;color:#e8cf97;text-align:center;text-decoration:none;
+          font-family:var(--font-body-family);font-size:1.3rem;letter-spacing:.12em;text-transform:uppercase;
+          padding:.75rem 1.2rem;line-height:1.5;border-bottom:1px solid rgba(212,176,106,.35)}
+        .mi-xmas-ribbon:hover{color:#f6e3b4}
+        @media (max-width:749px){.mi-xmas-ribbon{font-size:1.15rem;letter-spacing:.08em;padding:.6rem 1rem}}
+        .mi-xmas-ribbon__note{display:block;font-size:1.05rem;letter-spacing:.06em;text-transform:none;color:rgba(232,207,151,.7)}
+        @media (min-width:750px){.mi-xmas-ribbon__note{display:inline;margin-left:.8rem}}
+        .mi-xmas-garland{position:relative;height:22px;overflow:hidden;pointer-events:none;background:transparent;margin-bottom:-22px;z-index:2}
+        .mi-xmas-garland svg{display:block;width:100%;height:22px}
+        .mi-xmas-garland .b{animation:mi-twinkle 3.2s ease-in-out infinite}
+        .mi-xmas-garland .b:nth-of-type(3n){animation-delay:1.1s}
+        .mi-xmas-garland .b:nth-of-type(3n+1){animation-delay:2.1s}
+        @keyframes mi-twinkle{0%,100%{opacity:1}50%{opacity:.35}}
+        .badge.price__badge-sale{% if settings.sale_badge_color_scheme != settings.sold_out_badge_color_scheme %},.card__badge .badge.color-{{ settings.sale_badge_color_scheme }}{% endif %}{background:#7a1018 !important;color:#f3e2b3 !important;border-color:#d4b06a !important}
+        .button:not(.button--secondary):not(.button--tertiary):not(.visually-hidden),
+        .product-form__submit,.shopify-payment-button__button--unbranded{
+          box-shadow:inset 0 0 0 2px #7a1018,inset 0 0 0 3px #d4b06a !important}
+        @media (prefers-reduced-motion:reduce){.mi-xmas-garland .b{animation:none}}
+      </style>
+      {%- assign mi_link = settings.mi_xmas_link | default: '/collections/gift-box' -%}
+      <a class="mi-xmas-ribbon" href="{{ mi_link }}">
+        {{- settings.mi_xmas_ribbon | default: 'Merry Christmas ✨ Gift sets delivered in 2 hours in Delhi NCR*' | escape -}}
+        {%- if settings.mi_xmas_note != blank -%}<span class="mi-xmas-ribbon__note">{{ settings.mi_xmas_note | escape }}</span>{%- endif -%}
+      </a>
+    {%- when 'garland' -%}
+      <div class="mi-xmas-garland" aria-hidden="true">
+        <svg viewBox="0 0 1200 22" preserveAspectRatio="none">
+          <path d="M0 4 Q50 18 100 4 T200 4 T300 4 T400 4 T500 4 T600 4 T700 4 T800 4 T900 4 T1000 4 T1100 4 T1200 4" fill="none" stroke="#b8975a" stroke-width="1.2" opacity=".8"/>
+          {%- for i in (0..23) -%}
+            {%- assign x = i | times: 50 | plus: 25 -%}
+            {%- assign m = i | modulo: 3 -%}
+            {%- if m == 0 -%}{%- assign c = '#f3d58f' -%}{%- elsif m == 1 -%}{%- assign c = '#fbf4e4' -%}{%- else -%}{%- assign c = '#b3242e' -%}{%- endif -%}
+            <circle class="b" cx="{{ x }}" cy="11" r="2.6" fill="{{ c }}"/>
+          {%- endfor -%}
+        </svg>
+      </div>
+    {%- when 'snow' -%}
+      {%- if settings.mi_xmas_snow and template.name == 'index' -%}
+        <canvas id="MiXmasSnow" aria-hidden="true" style="position:absolute;left:0;top:0;width:100%;height:100vh;pointer-events:none;z-index:3"></canvas>
+        <script>
+          (function () {
+            if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+            var c = document.getElementById('MiXmasSnow'); if (!c) return;
+            var x = c.getContext('2d'), W, H, f = [], N = window.innerWidth < 750 ? 26 : 48, run = true;
+            function size() { W = c.width = c.offsetWidth; H = c.height = c.offsetHeight; }
+            size(); window.addEventListener('resize', size);
+            for (var i = 0; i < N; i++) f.push({ x: Math.random() * W, y: Math.random() * H, r: 1 + Math.random() * 2.4, s: .25 + Math.random() * .6, d: Math.random() * 6.28 });
+            document.addEventListener('visibilitychange', function () { run = !document.hidden; if (run) requestAnimationFrame(tick); });
+            function tick() {
+              if (!run) return;
+              x.clearRect(0, 0, W, H);
+              for (var i = 0; i < f.length; i++) {
+                var p = f[i]; p.y += p.s; p.d += .01; p.x += Math.sin(p.d) * .3;
+                if (p.y > H + 5) { p.y = -5; p.x = Math.random() * W; }
+                x.beginPath(); x.arc(p.x, p.y, p.r, 0, 6.283); x.fillStyle = 'rgba(251,246,234,' + (.35 + p.r / 6) + ')'; x.fill();
+              }
+              requestAnimationFrame(tick);
+            }
+            requestAnimationFrame(tick);
+          })();
+        </script>
+      {%- endif -%}
+  {%- endcase -%}
+{%- endif -%}
