@@ -96,6 +96,7 @@ def frame(t):
         cv = bg_lattice(t, zoom=1.15, drift=(-15, 0))
         for i, name in enumerate(["missaqua", "mraqua"]):
             v = (u - i * 1.15 + .4) / 1.2
+            if i == 1: v = min(v, 1.0)
             if 0 <= v <= 1.15:
                 z = .25 + .9 * eo(v); a = cl(v * 4); place_free(cv, name, 540 + (180 if i else -180) * (1 - eo(v)), 960, 1100 * z, rot=4 * (1 - v), alpha=a, blur=6 * (1 - eo(v)))
         G_BACK.draw(cv, t, .6)
