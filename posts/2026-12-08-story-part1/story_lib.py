@@ -576,6 +576,7 @@ def sc_phone(p, t, D):
     p.rrect(x0 + 40, y1 - 120, x1 - 40, y1 - 60, 30, 3, LINE2 + (120,), None)
 
 CARDS = {}
+POST_SCENE = None
 PROMO_WISPS = True
 SCENES = dict(paris=lambda p, t, D: sc_paris(p, t, D), paris2=lambda p, t, D: sc_paris(p, t, D, True), street=sc_street, atelier=sc_atelier,
               engaged=sc_engaged, night=sc_night, wedding=sc_wedding, guests=sc_guests, shop=sc_shop, delhi=sc_delhi, almirah=sc_almirah,
@@ -706,6 +707,7 @@ def render(fi):
         SCENES[name](p, lt, D)
         if name in ("paris", "paris2"): stamp_on(im, lt, name == "paris2")
         im = im.resize((W, H), Image.LANCZOS)
+        if POST_SCENE: im = POST_SCENE(im, pi, fi)
     else:
         im = Image.fromarray(PAPER_IMG.copy())
         if name in CARDS: CARDS[name](im, lt)

@@ -9,6 +9,10 @@ sys.path.insert(0, "/home/claude/miamorparis-assets/posts/2026-12-09-bouncy-cast
 import story_lib as L
 import build_bounce2 as M; PLD = M.PL
 from story_lib import ss
+import os
+SK = os.environ.get("SKETCH") == "1"
+if SK:
+    import sketch; L.POST_SCENE = sketch.post
 
 AL = json.load(open("/home/claude/miamorparis-assets/posts/2026-12-09-bouncy-castle/vo_align.json"))
 ON = [l[1] for l in AL["lines"]]; OFF = [l[2] for l in AL["lines"]]
@@ -107,4 +111,4 @@ if __name__ == "__main__":
         for tt in [float(x) for x in sys.argv[3:]]:
             Image.frombytes("RGB", (L.W, L.H), render(int(tt * L.FPS))).save(f"/tmp/vob_{tt:05.2f}.jpg", quality=85)
     else:
-        run(L.OUT + "bounce_vo_silent.mp4"); print("done", TOT)
+        run(L.OUT + ("bounce_vo_sketch_silent.mp4" if SK else "bounce_vo_silent.mp4")); print("done", TOT)
