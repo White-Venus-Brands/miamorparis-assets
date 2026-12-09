@@ -68,7 +68,7 @@ def scroll(T):
     x = max(0.0, T - 1.0); a = 2.5; v = 950
     return v * x * x / (2 * a) if x < a else v * a / 2 + v * (x - a)
 
-def fall_world(p, T, show_diver=True, hud=True, castle_k=1.0):
+def fall_world(p, T, show_diver=True, hud=True, castle_k=1.0, draw_castle=True):
     gp = eout((T - T0("minute")) / (T0("castle") - T0("minute")))  # ground approach
     gp = min(gp, 1.0)
     groundY = lerp(2700, 1460, gp)
@@ -89,7 +89,7 @@ def fall_world(p, T, show_diver=True, hud=True, castle_k=1.0):
         p.oy = groundY - 1460
         delhi_row(p, 1460, -40); ground(p, 1460, 20, 1060)
         fan(p, 160, 1460, T); p.line(p.bez((220, 1420), (260, 1440), (300, 1430), (330, 1420)), 10, LINE2)
-        castle(p, 560, 1460, 1.0, k=castle_k)
+        if draw_castle: castle(p, 560, 1460, 1.0, k=castle_k)
         p.k = kk; p.oy = 0; p.cx, p.cy = 540, 1150
     # diver
     x = 560 + 18 * math.sin(T * 0.9)
@@ -178,10 +178,9 @@ def s_pop(p, t, D):
         fall_world(p, T, show_diver=False, hud=False, castle_k=1 - 0.4 * u * u)
         skydiver(p, 560, lerp(1160, 1260, u * u), 0.72, T, face="wide")
     else:
-        fall_world(p, T, show_diver=False, hud=False, castle_k=0.6)
+        fall_world(p, T, show_diver=False, hud=False, draw_castle=False)
         p.cx, p.cy = 540, 1460
         u = ss((t - 0.32) / 0.5)
-        p.rrect(200, 1180, 920, 1470, 40, 0, None, PAPER)
         castle(p, 560, 1460, 1.0, pop=1)
         rng = random.Random(7)
         for i in range(14):
