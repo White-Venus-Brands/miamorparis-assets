@@ -198,7 +198,7 @@ def s_rewind(p, t, D):
         p.text((180, 820), "◀◀", MON, 90, INK)
     else:
         tt = t - tr
-        ground(p); fan(p, 160, 1460, t); p.line(p.bez((220, 1420), (260, 1440), (300, 1430), (330, 1420)), 10, LINE2)
+        delhi_row(p, 1460, -40); ground(p, 1460, 20, 1060); fan(p, 160, 1460, t); p.line(p.bez((220, 1420), (260, 1440), (300, 1430), (330, 1420)), 10, LINE2)
         castle(p, 560, 1460, 1.0, glow=ss(tt / 0.6) * (0.75 + 0.25 * math.sin(tt * 6)))
         rng = random.Random(4)
         for i in range(10):
