@@ -11,3 +11,7 @@ Every fact was checked by web search before use. Add a line here for every new f
 - flavour_smell: Harvard Gazette (same article: pinch your nose eating ice cream, all you taste is sweet) (4 Dec 2026)
 - kiribati: National Geographic, first and last places to celebrate New Year (Kiritimati first) https://www.nationalgeographic.com/culture/article/new-year-map-first-last-countries-international-date-line (4 Dec 2026)
 - first_sms: Smithsonian Year of Music (first SMS, 1992, read "Merry Christmas") https://music.si.edu/story/smithsonian-year-music-object-day-december-2-harmonica-used-aboard-gemini-6 (4 Dec 2026)
+- trillion_smells: Rockefeller University news, "Sniff study suggests humans can distinguish more than 1 trillion scents" (2014) https://www.rockefeller.edu/news/7948-sniff-study-suggests-humans-can-distinguish-more-than-1-trillion-scents/ (11 Dec 2026)
+- auld_lang_syne: Britannica, Auld Lang Syne (Burns, 1788; 'old long since') https://www.britannica.com/topic/Auld-Lang-Syne (11 Dec 2026)
+- xmas_tree_1848: Royal Collection Trust, A Royal Christmas: the Christmas tree (Illustrated London News 1848, Windsor Castle) https://www.rct.uk/collection/stories/a-royal-christmas/the-christmas-tree (11 Dec 2026)
+- first_card: V&A, The first Christmas card (Henry Cole, J. C. Horsley, 1843) https://www.vam.ac.uk/articles/the-first-christmas-card (11 Dec 2026)

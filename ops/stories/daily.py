@@ -39,6 +39,14 @@ FACTS = {
                  "Start your year a little early.", "National Geographic", "tube"),
     "first_sms": ("The first text message ever said 'Merry Christmas'.", "It was sent in December 1992.",
                   "Some messages are better as gifts.", "Smithsonian", "tube"),
+    "trillion_smells": ("Your nose can tell apart over a trillion smells.", "A 2014 Rockefeller University study tested mixes of scent molecules and estimated people can tell at least 1 trillion odours apart.",
+                        "So choose the one that feels like you.", "Rockefeller University", "perf"),
+    "auld_lang_syne": ("'Auld Lang Syne' means 'old long since'.", "Robert Burns sent the Scots song to a music museum in 1788. It's about old friends and days gone by.",
+                       "Here's to the old friends this New Year.", "Britannica", "tube"),
+    "xmas_tree_1848": ("One picture made the Christmas tree famous.", "In 1848 the Illustrated London News printed Queen Victoria and Prince Albert around a decorated tree at Windsor Castle.",
+                       "Some traditions start with one picture.", "Royal Collection Trust", "tube"),
+    "first_card": ("The first Christmas card was printed in 1843.", "Sir Henry Cole asked the artist John Callcott Horsley to design it, so he didn't have to write so many letters.",
+                   "Gifting shortcuts are a 180-year-old tradition.", "V&A Museum", "tube"),
 }
 
 def label(occ, days):
