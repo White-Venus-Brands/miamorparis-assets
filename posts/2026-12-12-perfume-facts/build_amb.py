@@ -137,7 +137,7 @@ def s_gut(p, t, D):
 
 def s_vomit(p, t, D):
     p.k = 1.0
-    t2 = 2.5 * BEAT
+    t2 = 2.5 * BEAT + 1.3
     p.text((540, 1080), "WHALE VOMIT", lambda s: MON(s, "ExtraBold"), 110, INK)
     if t > t2:
         q = min(1, (t - t2) / 0.5)
@@ -147,8 +147,6 @@ def s_vomit(p, t, D):
             u = ss((t - t2 - 0.5) / 0.4)
             p.text((790, 960), "POOP", BOD, 110, RED + (int(255 * u),))
             p.line([(700, 1010), (790, 1040), (880, 1010)], 5, RED + (int(255 * u),))
-        if t > t2 + 1.2:
-            p.text((800, 1200), "(sorry)", BOD, 46, LINE2 + (int(255 * ss((t - t2 - 1.2) / 0.3)),))
 
 def whale_icon(p, x, y, s, fill):
     p.poly([(x - 30 * s, y - 10 * s), (x + 22 * s, y - 12 * s), (x + 30 * s, y), (x + 22 * s, y + 10 * s), (x - 30 * s, y + 6 * s), (x - 44 * s, y - 6 * s), (x - 50 * s, y + 8 * s)], fill=fill, col=INK, w=3)
@@ -192,13 +190,13 @@ def boat(p, x, y, t):
 
 def s_yemen(p, t, D):
     cam(p, 1.0)
-    t2 = 3.5 * BEAT
+    t2 = 4.5 * BEAT
     p.rrect(40, 1240, 1040, 1520, 10, 0, None, SEA + (140,)); waves(p, 1240, t)
     if t < t2:
         whale(p, 720, 1270, 0.75, flip=-1, t=t, fill=(150, 156, 166))
         boat(p, 300, 1180, t)
-        u = eob(min(1, max(0, (t - 1.0) / 0.4)))
-        p.rrect(560, 860, 920, 960, 20, 6, INK, WHITE)
+        u = eob(min(1, max(0, (t - 1.6) / 0.4)))
+        if u > 0: p.rrect(740 - 180 * u, 910 - 50 * u, 740 + 180 * u, 910 + 50 * u, 20, 6, INK, WHITE)
         if u > 0.5: p.text((740, 910), "127 kg", lambda s: MON(s, "ExtraBold"), 60 * u, INK)
     else:
         tt = t - t2
@@ -259,20 +257,20 @@ def c_end(img, t):
     d.text((W / 2, 1010), "Comment SCENT for the quiz", font=MON(42, "SemiBold"), fill=INK + (int(255 * u3),), anchor="mm")
 
 PL = [
-    ("cold", 5, [(0, "This lump sold for *$1.5 million.*"), (2.5, "It came out of a whale’s *butt.*")]),
-    ("tease", 5, [(0, "It’s been used in some of the world’s *most expensive perfumes*…"), (3, "…and in India, owning it can get you *arrested.*")]),
+    ("cold", 5, [(0, "This lump sold for *1.5 million dollars.*"), (2.5, "And it came out of a whale’s *butt.*")]),
+    ("tease", 5, [(0, "It’s in some of the world’s *most expensive perfumes*…"), (3, "…and in India, owning it can get you *arrested.*")]),
     ("squid", 4, [(0, "It all starts with a *squid.*")]),
-    ("beaks", 4, [(0, "Squid have hard, sharp *beaks* a whale can’t digest.")]),
+    ("beaks", 4, [(0, "Squid have sharp *beaks* a whale can’t digest.")]),
     ("gut", 6, [(0, "Most get thrown up. But some slip into the gut…"), (3.5, "…so the whale wraps them in a *waxy ball.*")]),
-    ("vomit", 6, [(0, "That’s why everyone calls it *whale vomit.*"), (2.5, "Except… it almost certainly comes out the *other end.*")]),
-    ("rare", 4, [(0, "Only about *1 in 100* sperm whales ever makes it.")]),
-    ("smell", 6, [(0, "Fresh, it smells like… exactly what you think."), (3, "But after years in the sea, it turns *sweet and earthy.*")]),
-    ("yemen", 6, [(0, "In 2021, fishermen in Yemen found *127 kg* of it inside a dead whale…"), (3.5, "…and sold it for *$1.5 million.*")]),
-    ("hunt", 5, [(0, "So why isn’t everyone out hunting for it?"), (2.5, "In India, it’s *illegal.*")]),
+    ("vomit", 6, [(0, "Everyone calls it *whale vomit.*"), (2.5, "But it almost certainly comes out the *other end.* Sorry.")]),
+    ("rare", 4, [(0, "And only about *1 in 100* sperm whales ever makes it.")]),
+    ("smell", 6, [(0, "Fresh, it smells like… exactly what you think."), (3, "But after years at sea, it turns *sweet and earthy.*")]),
+    ("yemen", 7, [(0, "Now here’s where it gets crazy."), (1.5, "Fishermen in Yemen found *127 kilos* of it inside a dead whale…"), (4.5, "…and sold it for *1.5 million dollars.*")]),
+    ("hunt", 5, [(0, "So why isn’t everyone out hunting for it?"), (2.5, "Because in India, it’s *illegal.*")]),
     ("news", 5, [(0, "Sperm whales are protected. People here *get arrested* for it.")]),
     ("lab", 5, [(0, "So perfumers made their own."), (2.5, "Today, most use a *lab-made* version.")]),
-    ("promo", 6, [(0, "Which means you don’t need a whale’s butt to *smell expensive.*"), (3, "You just need the right *bottle.*")]),
-    ("aend", 4, []),
+    ("promo", 6, [(0, "So you don’t need a whale’s butt to *smell expensive.*"), (3, "You just need the right *bottle.*")]),
+    ("aend", 5, []),
 ]
 L.setup(PL)
 L.CARDS["aend"] = c_end
