@@ -11,6 +11,9 @@ import sketch
 from build_riya import eout, spring, cam
 from build_all import bubble
 from story_extra import waves
+from build_all import car, poof
+sys.path.insert(0, '/home/claude/miamorparis-assets/posts/2026-12-12-perfume-facts')
+import pf_common as PC
 
 GREY = (150, 146, 138); SEA = (190, 214, 222); STINK = (118, 150, 70)
 
@@ -205,6 +208,24 @@ def s_yemen(p, t, D):
         money(p, 860, 1220, int(min(8, max(0, tt - 0.3) / 0.12)), t)
         p.text((780, 900), "$1,500,000", lambda s: MON(s, "ExtraBold"), 64 * eob(min(1, tt / 0.3)), (90, 140, 80))
 
+def mini_house(p, x, base, s=1.0):
+    p.poly([(x - 110 * s, base - 150 * s), (x, base - 250 * s), (x + 110 * s, base - 150 * s)], fill=(214, 190, 150), col=INK, w=6)
+    p.rrect(x - 95 * s, base - 150 * s, x + 95 * s, base, 4, 6, INK, (248, 244, 234))
+    p.rrect(x - 25 * s, base - 85 * s, x + 25 * s, base, 4, 5, INK, (180, 140, 100))
+
+def s_rich(p, t, D):
+    cam(p, 1.0); ground(p)
+    xs = (180, 430, 790)
+    for k, t0 in enumerate((0.0, 0.35, 0.7)):
+        u = eob(min(1, max(0, (t - t0) / 0.35)))
+        if u > 0.02:
+            if k == 0: mini_house(p, 180, 1460, u)
+            elif k == 1: car(p, 430, 1460, u)
+            elif u > 0.5: boat(p, 790, 1400, t)
+        poof(p, xs[k], 1360, t0, t, 0.7)
+    for i in range(6):
+        sparkle(p, 200 + i * 140, 980 + 40 * math.sin(t * 3 + i), 18 * ss((t - 1.0 - i * 0.08) / 0.3), GOLD)
+
 def s_hunt(p, t, D):
     cam(p, 1.2)
     ground(p)
@@ -258,24 +279,25 @@ def c_end(img, t):
 
 PL = [
     ("cold", 5, [(0, "This lump sold for *1.5 million dollars.*"), (2.5, "And it came out of a whale’s *butt.*")]),
-    ("tease", 5, [(0, "It’s in some of the world’s *most expensive perfumes*…"), (3, "…and in India, owning it can get you *arrested.*")]),
-    ("squid", 4, [(0, "It all starts with a *squid.*")]),
-    ("beaks", 4, [(0, "Squid have sharp *beaks* a whale can’t digest.")]),
+    ("tease", 5, [(0, "It’s been in some of the world’s *most expensive perfumes*…"), (3, "…and in India, owning it can get you *arrested.*")]),
+    ("squid", 4, [(0, "It starts with *squid beaks* a whale can’t digest.")]),
     ("gut", 6, [(0, "Most get thrown up. But some slip into the gut…"), (3.5, "…so the whale wraps them in a *waxy ball.*")]),
     ("vomit", 6, [(0, "Everyone calls it *whale vomit.*"), (2.5, "But it almost certainly comes out the *other end.* Sorry.")]),
     ("rare", 4, [(0, "And only about *1 in 100* sperm whales ever makes it.")]),
     ("smell", 6, [(0, "Fresh, it smells like… exactly what you think."), (3, "But after years at sea, it turns *sweet and earthy.*")]),
-    ("yemen", 7, [(0, "Now here’s where it gets crazy."), (1.5, "Fishermen in Yemen found *127 kilos* of it inside a dead whale…"), (4.5, "…and sold it for *1.5 million dollars.*")]),
-    ("hunt", 5, [(0, "So why isn’t everyone out hunting for it?"), (2.5, "Because in India, it’s *illegal.*")]),
+    ("yemen", 7, [(0, "Now here’s where it gets crazy."), (1.5, "Fishermen in war-torn Yemen found *127 kilos* of it inside a dead whale…"), (4.5, "…and sold it for *1.5 million dollars.*")]),
+    ("rich", 3, [(0, "They bought *homes, cars and boats.*")]),
+    ("send", 4, [(0, "Send this to the friend who’d *definitely* go whale hunting.")]),
+    ("hunt", 5, [(0, "But don’t pack your bags."), (2.5, "In India, it’s *illegal.*")]),
     ("news", 5, [(0, "Sperm whales are protected. People here *get arrested* for it.")]),
-    ("lab", 5, [(0, "So perfumers made their own."), (2.5, "Today, most use a *lab-made* version.")]),
-    ("promo", 6, [(0, "So you don’t need a whale’s butt to *smell expensive.*"), (3, "You just need the right *bottle.*")]),
-    ("aend", 5, []),
+    ("lab", 4, [(0, "So today, most perfumers use a *lab-made* version.")]),
+    ("promo", 6, [(0, "Which means you don’t need a whale to *smell expensive.*"), (3, "You just need the one that’s *yours.*")]),
+    ("aend", 4, []),
 ]
 L.setup(PL)
 L.CARDS["aend"] = c_end
 L.SCENES.update(cold=s_cold, tease=s_tease, squid=s_squid, beaks=s_beaks, gut=s_gut, vomit=s_vomit, rare=s_rare, smell=s_smell,
-                yemen=s_yemen, hunt=s_hunt, news=s_news, lab=s_lab)
+                yemen=s_yemen, rich=s_rich, hunt=s_hunt, send=lambda p, t, D: PC.send_scene(p, t, D, 'future whale hunter'), news=s_news, lab=s_lab)
 L.PROMO = [("derossa.png", 470, 290, 0.0), ("flora5_perf.png", 500, 540, 0.15), ("liita.png", 470, 790, 0.3)]
 L.PROMO_WISPS = False
 L.POST_SCENE = sketch.post
@@ -287,4 +309,4 @@ if __name__ == "__main__":
         ts = [round((s + b * f) * BEAT, 2) for s, (n, b, _) in zip(L.STARTS, L.PL) for f in (0.3, 0.85) if not names or n in names]
         L.stills(ts, "am")
     else:
-        L.run(L.OUT + "perfume_facts_ambergris_silent.mp4")
+        L.run(L.OUT + "perfume_facts_ep1_v2_silent.mp4")

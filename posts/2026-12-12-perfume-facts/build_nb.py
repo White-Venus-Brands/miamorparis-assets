@@ -9,6 +9,7 @@ from story_lib import *
 import sketch
 from build_riya import eout, cam
 from build_all import poof, walk
+import pf_common as PC
 
 GREYS = (150, 146, 138); RED_ = RED
 
@@ -124,6 +125,38 @@ def s_hook(p, t, D):
         p.text((540, 1390 + (6 if 0.3 < tt < 0.5 else 0)), "DELETE", lambda s: MON(s, "ExtraBold"), 44, RED_)
         if tt < 0.4: wisp(p, 540, 1000, 560, 860, t, amp=20, w0=8, grow=1)
         poof(p, 550, 920, 0.4, tt, 0.8)
+
+def s_hook2(p, t, D):
+    cam(p, 1.25); ground(p)
+    t2 = 2.5 * BEAT
+    if t < t2:
+        J = fig(p, 470, 1460, 1.0, look=1, acc=("bun",), eyes="bliss", mouth="smile", arms=((-0.3, -0.2), (1.25, lerp(-2.4, -2.6, ss((t % 0.6) / 0.2)))))
+        h = J["hands"][1]; top = bottle(p, h[0] + 10, h[1] + 34, 70, label=False, cap_col=GOLD)
+        for i in range(4): sparkle(p, 380 + i * 70, 1040 - 30 * (i % 2), 18 * ss((t - 0.3 - i * 0.1) / 0.3), GOLD)
+        for i in range(3): wisp(p, 450 + i * 30, 1280, 400 + i * 40, 1000, t, amp=16, w0=7, grow=1, phase=i)
+    else:
+        tt = t - t2
+        sniff_fig(p, 470, t, sniff=True, eyes="dot")
+        qmark(p, 640, 1060, ss((tt - 0.4) / 0.3))
+        p.rrect(700, 880, 960, 980, 14, 5, INK, WHITE); p.text((830, 930), "1:00 PM", lambda s: MON(s, "Bold"), 40, INK)
+
+def s_delete(p, t, D):
+    p.k = 1.0
+    brain(p, 540, 1140, 1.0)
+    p.rrect(380, 1340, 700, 1440, 16, 6, INK, WHITE if t < 0.5 else (240, 220, 216))
+    p.text((540, 1390 + (6 if 0.45 < t < 0.65 else 0)), "DELETE", lambda s: MON(s, "ExtraBold"), 44, RED_)
+    if t < 0.55: wisp(p, 540, 1000, 560, 860, t, amp=20, w0=8, grow=1)
+    poof(p, 550, 920, 0.55, t, 0.8)
+
+def s_notice(p, t, D):
+    cam(p, 1.1)
+    lift(p, t, people_eyes="bliss")
+    for x in (360, 720):
+        for i in range(2):
+            wisp(p, 540 + (-30 if x < 540 else 30), 1290 + i * 30, x + (34 if x < 540 else -34), 1225 + i * 8, t, amp=14, w0=6, grow=1, phase=i)
+    for k, x in enumerate((330, 750)):
+        q = ((t + k * 0.6) % 1.4) / 1.4
+        heart(p, x, 960 - 60 * q, 20, RED_ + (int(255 * (1 - q)),), 4)
 
 def s_lift(p, t, D):
     cam(p, 1.1)
@@ -258,24 +291,26 @@ def c_end(img, t):
     d.text((W / 2, 1010), "Comment SCENT for the quiz", font=MON(42, "SemiBold"), fill=INK + (int(255 * u3),), anchor="mm")
 
 PL = [
-    ("hook", 5, [(0, "Your perfume didn’t stop working."), (2.5, "Your brain *deleted* it.")]),
+    ("hook", 5, [(0, "You spent good money on that perfume."), (2.5, "By lunch, you can’t smell it. *Gone?*")]),
+    ("delete", 3, [(0, "Not gone. Your brain *deleted* it.")]),
     ("lift", 5, [(0, "And everyone around you can *still smell it.*")]),
     ("title", 4, [(0, "It’s called *nose blindness.*")]),
     ("brain", 6, [(0, "Your nose is built to notice what’s *new.*"), (3, "After a few breaths, it starts *tuning out* a smell that isn’t changing.")]),
     ("house", 6, [(0, "It’s why you can’t smell *your own house*…"), (3, "…but you notice *everyone else’s.*")]),
-    ("why", 6, [(0, "Annoying? It’s actually *survival.*"), (3, "It keeps your nose free for new smells. Like *smoke.*")]),
     ("spray", 6, [(0, "Now here’s the expensive mistake."), (3, "You can’t smell it, so you spray *again.* And again.")]),
     ("lift2", 4, [(0, "Your nose can’t tell. *Everyone else can.*")]),
+    ("send", 4, [(0, "Send this to the friend who sprays *ten times.*")]),
     ("coffee", 6, [(0, "And those coffee beans at perfume counters?"), (3, "In one study, they didn’t help. *Plain air* did better.")]),
-    ("fix", 6, [(0, "So give your nose a *break.*"), (3, "Step away for a few minutes, then smell again.")]),
-    ("gone", 5, [(0, "If you can’t smell it, it doesn’t mean it’s *gone.*")]),
-    ("promo", 6, [(0, "So pick a scent you’d love people to *remember.*"), (3, "Find your signature with the *quiz.*")]),
+    ("fix", 6, [(0, "The fix? Step away for a *few minutes.*"), (3, "Then smell again.")]),
+    ("notice", 5, [(0, "So when you think it’s faded…"), (2.5, "…the people near you are still *noticing.*")]),
+    ("promo", 6, [(0, "So pick one you’d love to be *remembered* by."), (3, "Find yours with the *quiz.*")]),
     ("aend", 5, []),
 ]
 L.setup(PL)
 L.CARDS["aend"] = c_end
-L.SCENES.update(hook=s_hook, lift=s_lift, title=s_title, brain=s_brain, house=s_house, why=s_why, spray=s_spray, lift2=s_lift2,
-                coffee=s_coffee, fix=s_fix, gone=s_gone)
+L.SCENES.update(delete=s_delete, notice=s_notice, hook=s_hook2, lift=s_lift, title=s_title, brain=s_brain, house=s_house, why=s_why, spray=s_spray, lift2=s_lift2,
+                coffee=s_coffee, fix=s_fix, gone=s_gone,
+                send=lambda p, t, D: PC.send_scene(p, t, D, "the 10-spray friend"))
 L.PROMO = [("derossa.png", 470, 290, 0.0), ("flora5_perf.png", 500, 540, 0.15), ("liita.png", 470, 790, 0.3)]
 L.PROMO_WISPS = False
 L.POST_SCENE = sketch.post
@@ -287,4 +322,4 @@ if __name__ == "__main__":
         ts = [round((s + b * f) * BEAT, 2) for s, (n, b, _) in zip(L.STARTS, L.PL) for f in (0.3, 0.85) if not names or n in names]
         L.stills(ts, "nb")
     else:
-        L.run(L.OUT + "perfume_facts_ep2_silent.mp4")
+        L.run(L.OUT + "perfume_facts_ep2_v2_silent.mp4")
