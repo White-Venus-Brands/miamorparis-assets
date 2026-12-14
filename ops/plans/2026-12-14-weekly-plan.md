@@ -27,7 +27,7 @@ Gifting and party settings only. No church, prayer or ritual settings for perfum
 ## Rotation check (no repeats within two weeks)
 - **ops/post_log.md has no feed post or Reel logged since 23 Nov.** Only the daily Stories are logged. So I can't tell which of last week's proposals went out (Santa Reel with Hold Mi, minis carousel, chakra candle Reel, December-birthday zodiac candles, Mr Aqua sand Reel) or the CGI films (Moksha, De Rossa, Mr Aqua).
 - To be safe, this week avoids everything that was proposed last week except Moksha and Bouquet in post 5. Both are best-sellers. If the CGI Moksha film or the minis carousel went out after 6 Dec, tell me and I'll swap post 5 to Miss Poem and Smuggler.
-- **What's selling online (30 days):** Oudh Juz e Altan fragrance oil (₹338 net, 1 order), Moksha 8 ml (2 orders), De Rossa 8 ml, Mr Aqua 8 ml. That's 4 orders in total. The fragrance oil sold this week, so it leads post 2.
+- **What's selling online (30 days):** Oudh Juz e Altan fragrance oil (₹338 net, 1 order), Moksha 8 ml (2 orders), De Rossa 8 ml, Mr Aqua 8 ml. The fragrance oil sold this week, so it leads post 2.
 
 ## Best times this week (Metricool, Asia/Kolkata)
 | Day | Best slot (score) |
