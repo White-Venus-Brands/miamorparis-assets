@@ -25,6 +25,25 @@ elif EP == "2":
            ("game_show", at(14, .25), .5, 1.0), ("soft_magical", at(14, 1.0), .4, 1.5), ("door_opening", at(15, .3), .5, 2.0),
            ("clock_ticking", at(16, -.2), .35, 1.2), ("sparkle_shimmer", at(16, .8), .4, 1.5), ("soft_magical", at(18, 0), .4, 1.5),
            ("sparkle_shimmer", at(19, .1), .35, 1.5)]
+elif EP == "4":
+    EV = [("perfume_spray", at(0, .6), .5, .6), ("clock_ticking", at(1, 0), .35, 1.2), ("sizzling_heat", at(2, -.1), .3, 1.6),
+          ("wet_squishy", at(4, .3), .35, .8), ("soft_magical", at(5, 0), .4, 1.5), ("sparkle_shimmer", at(7, 0), .35, 1.5),
+          ("game_show", frac(8, .6), .35, .8), ("sparkle_shimmer", frac(9, .6), .35, 1.5), ("wet_squishy", at(10, .2), .45, 1.0),
+          ("perfume_spray", at(11, .3), .5, .6), ("sparkle_shimmer", frac(12, .5), .35, 1.5), ("phone_screen", frac(13, .68), .55, 1.5),
+          ("soft_magical", at(14, 0), .45, 1.5), ("sparkle_shimmer", at(15, .1), .35, 1.5)]
+elif EP == "5":
+    EV = [("gentle_rain", at(0, -.1), .45, 2.5), ("sparkle_shimmer", at(1, 0), .4, 1.5), ("gentle_rain", at(2, 0), .45, 2.5),
+          ("soft_magical", at(3, .2), .45, 1.5), ("bubbling_liquid", at(4, 0), .3, 2.0), ("ocean_water", at(5, -.1), .3, 2.5),
+          ("soft_magical", frac(5, .75), .4, 1.5), ("gentle_rain", at(6, 0), .4, 2.5), ("ocean_water", at(8, 0), .3, 2.5),
+          ("wood_fire", at(9, -.1), .45, 3.0), ("bubbling_liquid", frac(9, .5), .3, 2.0), ("soft_magical", at(10, 0), .4, 1.5),
+          ("clock_ticking", at(11, 0), .4, 1.8), ("sparkle_shimmer", at(12, 0), .4, 1.5), ("phone_screen", frac(13, .68), .55, 1.5),
+          ("gentle_rain", at(14, 0), .4, 2.5), ("soft_magical", at(15, 0), .45, 1.5), ("sparkle_shimmer", at(16, .1), .35, 1.5)]
+elif EP == "6":
+    EV = [("perfume_spray", at(0, .1), .45, .6), ("tape_rewinding", at(1, 0), .5, 1.5), ("sizzling_heat", at(2, 0), .25, 1.2),
+          ("perfume_spray", at(3, .2), .45, .6), ("soft_magical", frac(5, .7), .4, 1.5), ("fingerprint_sca", at(6, 0), .35, 1.8),
+          ("soft_magical", at(7, 0), .4, 1.5), ("sparkle_shimmer", frac(8, .5), .4, 1.5), ("clock_ticking", at(9, 0), .3, 1.3),
+          ("soft_magical", at(10, 0), .45, 1.5), ("busy_crowd", at(11, -.2), .35, 3.0), ("soft_magical", frac(12, .3), .45, 1.5),
+          ("phone_screen", frac(13, .68), .55, 1.5), ("sparkle_shimmer", at(14, .1), .35, 1.5)]
 else:
     EV = [("sparkle_shimmer", at(0, .1), .35, 1.5), ("game_show", frac(1, .7), .45, 1.0), ("gentle_rain", at(2, -.1), .45, 2.5),
           ("mechanical_gaug", at(3, 0), .5, 1.5), ("heavy_rubber", at(4, 0), .6, 1.0), ("clock_ticking", at(5, 0), .35, 2.0),
