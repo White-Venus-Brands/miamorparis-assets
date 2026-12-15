@@ -15,3 +15,6 @@ Every fact was checked by web search before use. Add a line here for every new f
 - auld_lang_syne: Britannica, Auld Lang Syne (Burns, 1788; 'old long since') https://www.britannica.com/topic/Auld-Lang-Syne (11 Dec 2026)
 - xmas_tree_1848: Royal Collection Trust, A Royal Christmas: the Christmas tree (Illustrated London News 1848, Windsor Castle) https://www.rct.uk/collection/stories/a-royal-christmas/the-christmas-tree (11 Dec 2026)
 - first_card: V&A, The first Christmas card (Henry Cole, J. C. Horsley, 1843) https://www.vam.ac.uk/articles/the-first-christmas-card (11 Dec 2026)
+- cracker_1847: V&A, The Christmas cracker (Tom Smith, London confectioner, first cracker 1847, love mottoes, 'pop' from a log fire) https://www.vam.ac.uk/articles/the-christmas-cracker (15 Dec 2026)
+- tinsel_silver: Wikipedia, Tinsel ("invented in Nuremberg, Germany, in 1610, and was originally made of shredded silver") https://en.wikipedia.org/wiki/Tinsel (15 Dec 2026)
+- cold_air: Cleveland Clinic, Tips to combat dry skin in winter ("cold air outside holds less moisture than during the summer months"; heating lowers humidity) https://health.clevelandclinic.org/tips-to-combat-dry-skin-in-winter/ (15 Dec 2026)

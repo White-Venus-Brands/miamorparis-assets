@@ -47,6 +47,13 @@ FACTS = {
                        "Some traditions start with one picture.", "Royal Collection Trust", "tube"),
     "first_card": ("The first Christmas card was printed in 1843.", "Sir Henry Cole asked the artist John Callcott Horsley to design it, so he didn't have to write so many letters.",
                    "Gifting shortcuts are a 180-year-old tradition.", "V&A Museum", "tube"),
+    # added 15 Dec 2026, verified by web search (URLs in daily_sources.md)
+    "cracker_1847": ("A sweet-shop owner invented the Christmas cracker.", "London confectioner Tom Smith wrapped sweets with little love notes, then added the 'pop'. His first cracker came in 1847.",
+                     "The best gifts come with a surprise inside.", "V&A Museum", "tube"),
+    "tinsel_silver": ("The first tinsel was real silver.", "Tinsel was invented in Nuremberg, Germany, in 1610, and was first made from shredded silver.",
+                      "Some sparkle was always meant to be precious.", "Wikipedia", "tube"),
+    "cold_air": ("Cold air holds less moisture.", "Winter air outside is drier than in summer, and running the heater indoors lowers the humidity even more.",
+                 "So your skin feels it, inside and out.", "Cleveland Clinic", "tube"),
 }
 
 def label(occ, days):
