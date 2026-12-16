@@ -69,7 +69,7 @@ def frame(i):
             ctext(d, 640 + k * 190 + (1 - p) * 40, w_, f, col, 255 * p)
         if bb > 4.4:
             hp = eob((bb - 4.4) / 0.6)
-            dd = ImageDraw.Draw(im); dd.polygon(heart_pts(W / 2, 1640, 3.2 * hp + 0.1), fill=RED + (255,))
+            dd = ImageDraw.Draw(im); dd.polygon(heart_pts(W / 2, 1480, 3.2 * hp + 0.1), fill=RED + (255,))
     elif b < 15:  # S3: Love Is In The Air rises through floating hearts
         bb = b - 10; u = eob(bb / 1.6)
         L = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(L)
@@ -79,24 +79,24 @@ def frame(i):
         im = Image.alpha_composite(im, L)
         halo = glow_layer(lambda dd: dd.ellipse([W / 2 - 300, 760, W / 2 + 300, 1360], fill=GOLD + (int(70 * u),)), 80)
         im = Image.alpha_composite(im, halo)
-        y = int(lerp(H + 50, 1450, u)) - LIITA.height
+        y = int(lerp(H + 50, 1420, u)) - LIITA.height
         im.alpha_composite(LIITA, (W // 2 - LIITA.width // 2, y))
         d = ImageDraw.Draw(im)
         ctext(d, 360, "Love Is", BOD(130), IVORY, 255 * ss((bb - 1.2) / 0.6))
         ctext(d, 500, "In The Air", BOD(130), BLUSH, 255 * ss((bb - 2.0) / 0.6))
     elif b < 20:  # S4: Mr & Miss Aqua meet in the middle
         bb = b - 15; u = ss(bb / 1.6)
-        im.alpha_composite(MR, (int(lerp(-MR.width, W / 2 - MR.width - 30, u)), 1500 - MR.height))
-        im.alpha_composite(MISS, (int(lerp(W, W / 2 + 30, u)), 1500 - MISS.height))
+        im.alpha_composite(MR, (int(lerp(-MR.width, W / 2 - MR.width - 30, u)), 1380 - MR.height))
+        im.alpha_composite(MISS, (int(lerp(W, W / 2 + 30, u)), 1380 - MISS.height))
         if bb > 1.6:
             hp = eob((bb - 1.6) / 0.5)
-            im = Image.alpha_composite(im, glow_layer(lambda dd: dd.polygon(heart_pts(W / 2, 640, 5 * hp + 0.1), fill=RED + (255,)), 22))
+            im = Image.alpha_composite(im, glow_layer(lambda dd: dd.polygon(heart_pts(W / 2, 560, 5 * hp + 0.1), fill=RED + (255,)), 22))
         d = ImageDraw.Draw(im)
         for k, w_ in enumerate(["His.", "Hers.", "Yours."]):
             at = 2 + k
             if bb >= at: ctext(d, 1650, "", BOD(10), IVORY)
         line = " ".join(w_ for k, w_ in enumerate(["His.", "Hers.", "Yours."]) if bb >= 2 + k)
-        if line: ctext(d, 1660, line, BOD(110), IVORY)
+        if line: ctext(d, 1430, line, BOD(110), IVORY)
     else:  # S5: end card
         bb = b - 20; d = ImageDraw.Draw(im)
         im.alpha_composite(LOGO, (W // 2 - LOGO.width // 2, 560))
@@ -105,7 +105,7 @@ def frame(i):
         dd = ImageDraw.Draw(im); dd.line([(W / 2 - 80, 1030), (W / 2 + 80, 1030)], fill=GOLD + (int(255 * ss((bb - 0.8) / 0.5)),), width=3)
         ctext(d, 1120, "Find the one that feels like love", BOD(56), BLUSH, 255 * ss((bb - 1.0) / 0.6))
         ctext(d, 1220, "Comment SCENT for the quiz", MON(46, "SemiBold"), IVORY, 255 * ss((bb - 1.6) / 0.6))
-        ctext(d, 1700, "miamorparis.in", MON(34), GOLD, 255 * ss((bb - 2.0) / 0.6))
+        ctext(d, 1340, "miamorparis.in", MON(34), GOLD, 255 * ss((bb - 2.0) / 0.6))
     # vignette fade in/out
     a = np.asarray(im.convert("RGB")).copy()
     k = min(1, t / 0.4, (T - t) / 0.5)

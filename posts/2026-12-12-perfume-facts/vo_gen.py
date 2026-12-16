@@ -88,10 +88,9 @@ _orig_plate_at = L.plate_at
 CUR = {"z": 1.0}
 def post_punch(im, pi, fi):
     im = sketch.post(im, pi, fi)
-    z = CUR["z"]
-    if z == 1.0: return im
+    z = CUR["z"]; S_ = 0.82  # Instagram safe zone: shrink scene toward (540, 880)
     a = np.asarray(im); h, w = a.shape[:2]; cx, cy = w / 2, 1150
-    M2 = np.float32([[z, 0, cx * (1 - z)], [0, z, cy * (1 - z)]])
+    M2 = np.float32([[S_ * z, 0, S_ * cx * (1 - z) + 540 * (1 - S_)], [0, S_ * z, S_ * cy * (1 - z) + 880 * (1 - S_)]])
     from PIL import Image as _I
     return _I.fromarray(cv2.warpAffine(a, M2, (w, h), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE))
 L.POST_SCENE = post_punch
