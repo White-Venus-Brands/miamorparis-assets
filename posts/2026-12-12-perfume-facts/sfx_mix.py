@@ -38,12 +38,31 @@ elif EP == "5":
           ("wood_fire", at(9, -.1), .45, 3.0), ("bubbling_liquid", frac(9, .5), .3, 2.0), ("soft_magical", at(10, 0), .4, 1.5),
           ("clock_ticking", at(11, 0), .4, 1.8), ("sparkle_shimmer", at(12, 0), .4, 1.5), ("phone_screen", frac(13, .68), .55, 1.5),
           ("gentle_rain", at(14, 0), .4, 2.5), ("soft_magical", at(15, 0), .45, 1.5), ("sparkle_shimmer", at(16, .1), .35, 1.5)]
+elif EP == "7":
+    EV = [("cash_register", OFF[0] - 0.35, .5, 1.5), ("descending_powe", at(1, .3), .4, 1.5), ("sparkle_shimmer", at(2, .1), .3, 1.5),
+          ("wet_squishy", at(3, .2), .4, .9), ("bubbling_liquid", at(4, 0), .35, 2.0), ("sparkle_shimmer", at(5, 0), .4, 1.5),
+          ("soft_magical", frac(6, .7), .4, 1.5), ("soft_magical", at(8, .3), .4, 1.5), ("coffee_beans", at(10, 0), .45, 1.5),
+          ("soft_magical", frac(11, .4), .45, 1.5), ("heavy_rubber", at(12, 0), .6, 1.0), ("sparkle_shimmer", frac(13, .8), .35, 1.5),
+          ("phone_screen", frac(14, .68), .55, 1.5), ("soft_magical", at(16, 0), .45, 1.5), ("wood_fire", at(17, -.1), .3, 2.0),
+          ("sparkle_shimmer", at(18, .1), .35, 1.5)]
 elif EP == "6":
     EV = [("perfume_spray", at(0, .1), .45, .6), ("tape_rewinding", at(1, 0), .5, 1.5), ("sizzling_heat", at(2, 0), .25, 1.2),
           ("perfume_spray", at(3, .2), .45, .6), ("soft_magical", frac(5, .7), .4, 1.5), ("fingerprint_sca", at(6, 0), .35, 1.8),
           ("soft_magical", at(7, 0), .4, 1.5), ("sparkle_shimmer", frac(8, .5), .4, 1.5), ("clock_ticking", at(9, 0), .3, 1.3),
           ("soft_magical", at(10, 0), .45, 1.5), ("busy_crowd", at(11, -.2), .35, 3.0), ("soft_magical", frac(12, .3), .45, 1.5),
           ("phone_screen", frac(13, .68), .55, 1.5), ("sparkle_shimmer", at(14, .1), .35, 1.5)]
+elif EP == "8":
+    EV = [("perfume_spray", at(0, .3), .45, .6), ("soft_magical", frac(1, .6), .4, 1.5), ("sparkle_shimmer", at(2, .4), .35, 1.5),
+          ("marker_scribbli", at(3, .2), .45, 1.0), ("game_show", frac(4, .7), .45, 1.0), ("crunchy_crack", at(5, .6), .55, 1.0),
+          ("sparkle_shimmer", at(6, .3), .3, 1.5), ("cash_register", frac(7, .5), .45, 1.5), ("heavy_rubber", at(8, 0), .6, 1.0),
+          ("bubbling_liquid", at(9, 0), .35, 2.0), ("elevator_arriva", at(10, 0), .45, 1.0), ("perfume_spray", at(11, .2), .45, .6),
+          ("phone_screen", frac(12, .68), .55, 1.5), ("soft_magical", at(13, 0), .45, 1.5), ("sparkle_shimmer", at(16, .1), .35, 1.5)]
+elif EP == "9":
+    EV = [("soft_magical", at(0, .2), .4, 1.5), ("clock_ticking", at(0, .7), .3, 1.2), ("descending_powe", at(1, .3), .4, 1.5),
+          ("sparkle_shimmer", at(2, 0), .35, 1.5), ("ocean_water", at(4, -.1), .35, 2.5), ("descending_powe", frac(5, .6), .4, 1.5),
+          ("clock_ticking", at(6, 0), .35, 1.8), ("tape_rewinding", at(7, 0), .45, 1.2), ("soft_magical", frac(8, .6), .45, 1.5),
+          ("sparkle_shimmer", frac(8, .9), .35, 1.5), ("three_quick", at(9, .2), .45, 1.5), ("cash_register", frac(10, .6), .45, 1.5),
+          ("phone_screen", frac(11, .68), .55, 1.5), ("soft_magical", at(13, 0), .45, 1.5), ("sparkle_shimmer", at(15, .1), .35, 1.5)]
 else:
     EV = [("sparkle_shimmer", at(0, .1), .35, 1.5), ("game_show", frac(1, .7), .45, 1.0), ("gentle_rain", at(2, -.1), .45, 2.5),
           ("mechanical_gaug", at(3, 0), .5, 1.5), ("heavy_rubber", at(4, 0), .6, 1.0), ("clock_ticking", at(5, 0), .35, 2.0),
@@ -57,6 +76,7 @@ def peak(f):
 PK = {}
 vid = f"/tmp/{TAG}_silent.mp4"
 T = float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", vid]))
+if TAG.endswith("O"): EV = EV + [("soft_magical", T - 3.0, .45, 1.5)]
 ins = ["-i", vid, "-i", f"/tmp/{TAG}_tight.wav", "-ss", str(MS), "-t", str(T), "-i", D + "../../assets/music/zephira-lofi-reel.mp3"]
 fc = [f"[1:a]adelay={int(SHIFT*1000)}:all=1,volume=1.5,aresample=48000,aformat=channel_layouts=stereo[v]",
       f"[2:a]volume=0.2,afade=t=in:st=0:d=0.1,afade=t=out:st={T-1.7:.2f}:d=1.7,aresample=48000,aformat=channel_layouts=stereo[m]"]
