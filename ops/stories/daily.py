@@ -54,6 +54,11 @@ FACTS = {
                       "Some sparkle was always meant to be precious.", "Wikipedia", "tube"),
     "cold_air": ("Cold air holds less moisture.", "Winter air outside is drier than in summer, and running the heater indoors lowers the humidity even more.",
                  "So your skin feels it, inside and out.", "Cleveland Clinic", "tube"),
+    # added 18 Dec 2026, verified by web search (URLs in daily_sources.md)
+    "rudolph_1939": ("Rudolph started life as a shop giveaway.", "In 1939 Robert L. May wrote the story of Rudolph the Red-Nosed Reindeer as a free Christmas booklet for the Montgomery Ward department store.",
+                     "The best gifts become legends.", "Smithsonian", "tube"),
+    "reindeer_antlers": ("Girl reindeer grow antlers too.", "Both male and female reindeer grow antlers. The males drop theirs in early winter, but the females keep theirs right through the cold months.",
+                         "Some girls just own winter.", "U.S. FDA", "tube"),
 }
 
 def label(occ, days):
