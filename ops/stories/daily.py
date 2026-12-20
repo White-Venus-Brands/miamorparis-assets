@@ -59,6 +59,11 @@ FACTS = {
                      "The best gifts become legends.", "Smithsonian", "tube"),
     "reindeer_antlers": ("Girl reindeer grow antlers too.", "Both male and female reindeer grow antlers. The males drop theirs in early winter, but the females keep theirs right through the cold months.",
                          "Some girls just own winter.", "U.S. FDA", "tube"),
+    # added 20 Dec 2026, verified by web search (URLs in daily_sources.md)
+    "gift_wrap_1917": ("Modern gift wrap began with a sell-out.", "Christmas 1917: Hallmark's founders in Kansas City ran out of tissue paper, so they sold fancy French envelope liners instead. Those sold out too.",
+                       "Pretty wrapping was always half the gift.", "Hallmark", "tube"),
+    "xmas_lights_1882": ("The first electric Christmas tree lit up in 1882.", "Edward H. Johnson, a partner of Thomas Edison, hand-wired 80 red, white and blue bulbs on his tree in New York.",
+                         "Some people just love to sparkle.", "Library of Congress", "tube"),
 }
 
 def label(occ, days):
