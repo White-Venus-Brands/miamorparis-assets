@@ -64,6 +64,11 @@ FACTS = {
                        "Pretty wrapping was always half the gift.", "Hallmark", "tube"),
     "xmas_lights_1882": ("The first electric Christmas tree lit up in 1882.", "Edward H. Johnson, a partner of Thomas Edison, hand-wired 80 red, white and blue bulbs on his tree in New York.",
                          "Some people just love to sparkle.", "Library of Congress", "tube"),
+    # added 22 Dec 2026, verified by web search (URLs in daily_sources.md)
+    "xmas_island_1643": ("An island is named after Christmas Day.", "Captain William Mynors of the East India Company sailed past it on 25 December 1643 and called it Christmas Island.",
+                         "Some days deserve a name that lasts.", "Wikipedia / History Hit", "tube"),
+    "ball_drop_1907": ("The New Year ball drop began in 1907.", "New York banned the fireworks at its Times Square party, so on 31 December 1907 an iron and wood ball lit with light bulbs was lowered from a flagpole instead.",
+                       "A new tradition, one shine at a time.", "Smithsonian", "tube"),
 }
 
 def label(occ, days):
