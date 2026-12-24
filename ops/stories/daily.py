@@ -69,6 +69,11 @@ FACTS = {
                          "Some days deserve a name that lasts.", "Wikipedia / History Hit", "tube"),
     "ball_drop_1907": ("The New Year ball drop began in 1907.", "New York banned the fireworks at its Times Square party, so on 31 December 1907 an iron and wood ball lit with light bulbs was lowered from a flagpole instead.",
                        "A new tradition, one shine at a time.", "Smithsonian", "tube"),
+    # added 24 Dec 2026, verified by web search (URLs in daily_sources.md)
+    "petrichor_1964": ("The smell of rain has a name: petrichor.", "Two Australian CSIRO scientists, Isabel Joy Bear and Richard Thomas, made up the word in 1964 for that earthy scent after rain.",
+                       "Some scents deserve their own word.", "CSIRO", "perf"),
+    "smell_400": ("Your nose has about 400 kinds of smell receptors.", "Each kind picks up different scent molecules, and your brain reads the mix like a code. That's how one perfume can smell of flowers and wood at once.",
+                  "Every scent is a little secret code.", "HHMI / Harvard BioNumbers", "perf"),
 }
 
 def label(occ, days):
