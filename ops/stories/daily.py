@@ -70,6 +70,8 @@ FACTS = {
     "ball_drop_1907": ("The New Year ball drop began in 1907.", "New York banned the fireworks at its Times Square party, so on 31 December 1907 an iron and wood ball lit with light bulbs was lowered from a flagpole instead.",
                        "A new tradition, one shine at a time.", "Smithsonian", "tube"),
     # added 24 Dec 2026, verified by web search (URLs in daily_sources.md)
+    "santa_call_1955": ("Santa tracking began with a wrong number.", "In 1955 a store ad printed the wrong phone number and kids reached a US air defence centre. Col. Harry Shoup played along and told them where Santa was.",
+                        "Some mistakes turn into traditions.", "NPR / Smithsonian", "tube"),
     "petrichor_1964": ("The smell of rain has a name: petrichor.", "Two Australian CSIRO scientists, Isabel Joy Bear and Richard Thomas, made up the word in 1964 for that earthy scent after rain.",
                        "Some scents deserve their own word.", "CSIRO", "perf"),
     "smell_400": ("Your nose has about 400 kinds of smell receptors.", "Each kind picks up different scent molecules, and your brain reads the mix like a code. That's how one perfume can smell of flowers and wood at once.",
