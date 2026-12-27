@@ -76,6 +76,11 @@ FACTS = {
                        "Some scents deserve their own word.", "CSIRO", "perf"),
     "smell_400": ("Your nose has about 400 kinds of smell receptors.", "Each kind picks up different scent molecules, and your brain reads the mix like a code. That's how one perfume can smell of flowers and wood at once.",
                   "Every scent is a little secret code.", "HHMI / Harvard BioNumbers", "perf"),
+    # added 27 Dec 2026, verified by web search (URLs in daily_sources.md)
+    "grapes_midnight": ("In Spain, New Year comes with 12 grapes.", "At midnight on 31 December, people eat one grape for each of the 12 clock strikes. The best-known countdown is at Puerta del Sol in Madrid.",
+                        "Twelve chimes, twelve wishes.", "Wikipedia: Twelve Grapes", "tube"),
+    "snowflake_1885": ("The first snowflake photo was taken in 1885.", "Vermont farmer Wilson Bentley put a microscope on his camera to catch a single snowflake. He went on to take thousands more.",
+                       "Every winter moment is one of a kind.", "Smithsonian", "tube"),
 }
 
 def label(occ, days):
