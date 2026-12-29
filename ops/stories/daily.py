@@ -81,6 +81,11 @@ FACTS = {
                         "Twelve chimes, twelve wishes.", "Wikipedia: Twelve Grapes", "tube"),
     "snowflake_1885": ("The first snowflake photo was taken in 1885.", "Vermont farmer Wilson Bentley put a microscope on his camera to catch a single snowflake. He went on to take thousands more.",
                        "Every winter moment is one of a kind.", "Smithsonian", "tube"),
+    # added 29 Dec 2026, verified by web search (URLs in daily_sources.md)
+    "julian_45bc": ("1 January became New Year's Day in 45 BC.", "That's when Julius Caesar's new Julian calendar took effect. Before that, the Roman year began in March.",
+                    "Some fresh starts are 2,000 years old.", "History.com", "tube"),
+    "wish_confetti": ("Times Square's New Year confetti carries real wishes.", "Visitors write their hopes for the year on paper at a Wishing Wall, and those wishes are mixed into the confetti that falls at midnight.",
+                      "Make a wish, then make it happen.", "NBC New York", "tube"),
 }
 
 def label(occ, days):
