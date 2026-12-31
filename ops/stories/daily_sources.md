@@ -31,3 +31,7 @@ Every fact was checked by web search before use. Add a line here for every new f
 - snowflake_1885: Smithsonian, How do you photograph a single snowflake? (Bentley, Vermont, microscope + camera, first individual snowflake photo 1885, thousands of images) https://www.si.edu/stories/how-do-you-photograph-single-snowflake ; https://www.guinnessworldrecords.com/world-records/606626-first-photograph-of-a-snowflake (27 Dec 2026)
 - julian_45bc: History.com, The Julian calendar takes effect for the first time on New Year's Day (1 Jan 45 BC; Roman year earlier began in March) https://www.history.com/this-day-in-history/january-1/new-years-day ; National Geographic https://www.nationalgeographic.com/history/article/the-new-year-once-started-in-march-heres-why (29 Dec 2026)
 - wish_confetti: NBC New York, Times Square New Year's Eve Wishing Wall (wishes written by visitors become part of the midnight confetti) https://www.nbcnewyork.com/holidays/times-square-new-years-eve-wishing-wall-is-now-open-how-to-get-your-hopes-heard/3430900/ ; amNY https://www.amny.com/entertainment/things-to-do/new-year-s-eve-times-square-wishing-wall-turns-your-2017-hopes-into-confetti-1-12794145/ (29 Dec 2026)
+
+## Added 31 Dec 2026
+- resolutions_babylon: https://www.history.com/articles/the-history-of-new-years-resolutions ; https://theconversation.com/where-did-the-new-years-resolution-come-from-well-weve-been-making-them-for-4-000-years-196661
+- snow_clear: https://www.livescience.com/why-is-snow-white.html ; https://www.uaf.edu/news/why-is-snow-white.php

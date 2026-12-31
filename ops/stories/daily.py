@@ -86,6 +86,11 @@ FACTS = {
                     "Some fresh starts are 2,000 years old.", "History.com", "tube"),
     "wish_confetti": ("Times Square's New Year confetti carries real wishes.", "Visitors write their hopes for the year on paper at a Wishing Wall, and those wishes are mixed into the confetti that falls at midnight.",
                       "Make a wish, then make it happen.", "NBC New York", "tube"),
+    # added 31 Dec 2026, verified by web search (URLs in daily_sources.md)
+    "resolutions_babylon": ("New Year's resolutions are about 4,000 years old.", "The ancient Babylonians made New Year promises, like paying back debts and returning things they had borrowed.",
+                            "Some promises are worth keeping.", "History.com", "tube"),
+    "snow_clear": ("Snow isn't really white.", "Each ice crystal is clear. Snow looks white because its many crystal edges bounce all colours of light back at you.",
+                   "Winter's glow is all about the light.", "Live Science / Univ. of Alaska Fairbanks", "tube"),
 }
 
 def label(occ, days):
