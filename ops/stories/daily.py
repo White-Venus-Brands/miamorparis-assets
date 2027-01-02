@@ -91,6 +91,11 @@ FACTS = {
                             "Some promises are worth keeping.", "History.com", "tube"),
     "snow_clear": ("Snow isn't really white.", "Each ice crystal is clear. Snow looks white because its many crystal edges bounce all colours of light back at you.",
                    "Winter's glow is all about the light.", "Live Science / Univ. of Alaska Fairbanks", "tube"),
+    # added 2 Jan 2027, verified by web search (URLs in daily_sources.md)
+    "perfume_smoke": ("'Perfume' means 'through smoke'.", "The word comes from Latin per (through) and fumare (to smoke). The first scents were made by burning fragrant woods and resins.",
+                      "Every fragrance has a story.", "Etymonline", "perf"),
+    "vanilla_saffron": ("Vanilla is the second most expensive spice.", "Only saffron costs more. Vanilla flowers open for just one day and are still pollinated by hand.",
+                        "Good scents take patience.", "NC State Extension", "perf"),
 }
 
 def label(occ, days):

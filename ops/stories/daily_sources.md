@@ -35,3 +35,8 @@ Every fact was checked by web search before use. Add a line here for every new f
 ## Added 31 Dec 2026
 - resolutions_babylon: https://www.history.com/articles/the-history-of-new-years-resolutions ; https://theconversation.com/where-did-the-new-years-resolution-come-from-well-weve-been-making-them-for-4-000-years-196661
 - snow_clear: https://www.livescience.com/why-is-snow-white.html ; https://www.uaf.edu/news/why-is-snow-white.php
+
+## Added 2 Jan 2027
+- perfume_smoke: Etymonline, perfume (French parfum, from Latin per "through" + fumare "to smoke"; earliest English sense "fumes from a burning substance") https://www.etymonline.com/index.php?term=perfume ; https://en.wikipedia.com/wiki/History_of_perfume
+- vanilla_saffron: NC State Extension, A Little Bit Vanilla ("second only to saffron in terms of spice value"; flower opens one day; hand pollination since 1841) https://henderson.ces.ncsu.edu/news/a-little-bit-vanilla
+- Note: Lohri / Makar Sankranti 2027 dates not yet settled (hindutone.com: Lohri 14 Jan, Sankranti 15 Jan per panchang but some govt lists 14 Jan; officeholidays.com: Sankranti on or around 14 Jan), so no countdown pill added yet.
